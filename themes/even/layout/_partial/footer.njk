@@ -1,5 +1,5 @@
 {#- Social Links -#}
-{%- include "./_footer/social.swig" -%}
+{%- include "./_footer/social.njk" -%}
 
 <div class="copyright">
   <span class="power-by">
@@ -12,7 +12,7 @@
   </span>
 
   <span class="copyright-year">
-    {%- set current = date(Date.now(), "YYYY") -%}
+    {%- set current = date(undefined, "YYYY") -%}
     &copy;
     {%- if theme.since and theme.since != current -%}
       {{ theme.since }} - {{ current }}

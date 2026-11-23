@@ -12,30 +12,10 @@ A super simple theme for Hexo
 [🔯 Live Preview](https://ahonn.github.io/hexo-theme-even/)
 
 ## Installation
-```bash
-$ npm install hexo-renderer-scss hexo-renderer-swig --save
-$ git clone https://github.com/ahonn/hexo-theme-even themes/even
-$ cp themes/even/_config.yml.example themes/even/_config.yml
-```
 
-Modify `yoursite/_config.yml`:
+This repository includes the Even theme and its Nunjucks renderer. Run `npm ci` and `npm run build` from the site root.
 
-```yaml
-# Extensions
-## Plugins: http://hexo.io/plugins/
-## Themes: http://hexo.io/themes/
-theme: even
-```
-
-For more options, check out the [document](https://github.com/ahonn/hexo-theme-even/wiki)
-
-## Update
-You can update to latest master branch by the following command:
-
-```base
-$ cd themes/even
-$ git pull
-```
+To customize the theme locally, copy `themes/even/_config.yml.example` to `themes/even/_config.yml` and edit it. Hexo selects Even through `theme: even` in the site configuration.
 
 ## Contributing
 Contribution is welcome, feel free to open an issue or pull request.

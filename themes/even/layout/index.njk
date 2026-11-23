@@ -1,0 +1,19 @@
+{%- extends "./_layout.njk" -%}
+{%- import './_macro/post.njk' as post_template with context -%}
+{%- import './_macro/archive.njk' as archive_template with context -%}
+
+{%- block title -%} {{ config.title }} {%- endblock -%}
+
+{%- block content -%}
+  {%- set mode = theme.mode | default('') | lower -%}
+  <section id="posts" class="posts">
+    {%- if mode == 'default' -%}
+      {%- for post in page.posts | toArray -%}
+        {{ post_template.render(post) }}
+      {%- endfor -%}
+      {%- include "./_partial/pagination.njk" -%}
+    {%- else -%}
+      {{ archive_template.render() }}
+    {%- endif -%}
+  </section>
+{%- endblock -%}

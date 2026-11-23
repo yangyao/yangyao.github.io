@@ -1,0 +1,8 @@
+{%- if not is_home() and not is_archive() -%}
+  {%- include "./_comments/disqus.njk" -%}
+  {%- include "./_comments/changyan.njk" -%}
+  {%- include "./_comments/livere.njk" -%}
+  {%- include "./_comments/gitalk.njk" -%}
+  {%- include "./_comments/utterances.njk" -%}
+  {%- include "./_comments/cusdis.njk" -%}
+{%- endif -%}

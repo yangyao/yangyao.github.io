@@ -11,7 +11,7 @@
     </p>
     <p class="copyright-item">
       <span>{{ __('copyright.license') + ': ' }}</span>
-      {%- set license = page.license || theme.copyright.license -%}
+      {%- set license = page.license or theme.copyright.license -%}
       {{ license }}
     </p>
   </div>

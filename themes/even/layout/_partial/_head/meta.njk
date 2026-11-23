@@ -26,7 +26,7 @@
 {%- elif config.keywords -%}
   <meta name="keywords" content="{{ config.keywords }}" />
 {%- elif page.tags and page.tags.length -%}
-  <meta name="keywords" content="{%- for tag in page.tags -%}{{ tag.name }}, {%- endfor -%}{{ config.title }}" />
+  <meta name="keywords" content="{%- for tag in page.tags | toArray -%}{{ tag.name }}, {%- endfor -%}{{ config.title }}" />
 {%- endif -%}
 
 {%- if theme.baidu_verification -%}

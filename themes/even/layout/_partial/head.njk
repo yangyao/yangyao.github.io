@@ -1,5 +1,5 @@
 {#- Website mata -#}
-{%- include "./_head/meta.swig" -%}
+{%- include "./_head/meta.njk" -%}
 
 {#- Website rss -#}
 {%- if theme.rss === 'default' and config.feed and config.feed.path -%}
@@ -36,14 +36,14 @@
 
 {#- Analytics and push -#}
 {%- if not env.debug -%}
-  {%- include "../_script/analytics.swig" -%}
-  {%- include "../_script/push.swig" -%}
+  {%- include "../_script/analytics.njk" -%}
+  {%- include "../_script/push.njk" -%}
 {%- endif -%}
 
 {#- LeanCloud Counter -#}
-{%- include "../_script/counter.swig"%}
+{%- include "../_script/counter.njk"%}
 
-{%- set themeConfig = { leancloud: theme.leancloud, toc: theme.toc, fancybox: theme.fancybox, pjax: theme.pjax, latex: theme.latex } -%}
+{%- set themeConfig = { leancloud: theme.leancloud | default(''), toc: theme.toc | default(''), fancybox: theme.fancybox | default(''), pjax: theme.pjax | default(''), latex: theme.latex | default('') } -%}
 <script>
-  window.config = {{ JSON.stringify(themeConfig) }};
+  window.config = {{ themeConfig | jsonForScript }};
 </script>

@@ -1,6 +1,6 @@
 {%- macro render() -%}
-  {%- set isArchivesPage = !!page.archive -%}
-  {%- set isArchivesMode = theme.mode.toLowerCase() == 'archives' -%}
+  {%- set isArchivesPage = page.archive -%}
+  {%- set isArchivesMode = theme.mode | default('') | lower == 'archives' -%}
 
   <section id="archive" class="archive">
     {%- if not page.prev -%}
@@ -21,13 +21,11 @@
       {%- endif -%}
     {%- endif -%}
 
-    {%- for post in page.posts -%}
+    {%- set posts = page.posts | toArray -%}
+    {%- for post in posts -%}
       {%- if isArchivesPage or isArchivesMode -%}
-        {%- set year -%}
-        {%- set post.year = date(post.date, 'YYYY') -%}
-
-        {%- if post.year !== year -%}
-          {%- set year = post.year -%}
+        {%- set year = date(post.date, 'YYYY') -%}
+        {%- if loop.first or year != date(posts[loop.index0 - 1].date, 'YYYY') -%}
           <div class="collection-title">
             <h2 class="archive-year">{{ year }}</h2>
           </div>
@@ -51,5 +49,5 @@
     {%- endfor -%}
   </section>
 
-  {%- include '../_partial/pagination.swig' -%}
+  {%- include '../_partial/pagination.njk' -%}
 {%- endmacro -%}
